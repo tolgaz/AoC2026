@@ -1,6 +1,3 @@
-# Puzzle inputs (not to be redistributed)
-**/input.txt
-
 # JavaScript/Node.js
 **/node_modules/
 npm-debug.log*

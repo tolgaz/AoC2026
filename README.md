@@ -14,4 +14,4 @@
 
 ## 📝 Note
 
-Puzzle text and puzzle inputs are not included in this repository, as the [Advent of Code rules](https://adventofcode.com/about#legal) ask people not to redistribute them. To run a solution, save your own input as `input.txt` in the day's folder.
+Each day's README summarises the puzzle and links to the original text on [Advent of Code](https://adventofcode.com/2026). The `input.txt` in each day's folder is my own puzzle input.

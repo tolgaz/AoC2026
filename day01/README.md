@@ -33,7 +33,7 @@ npm run build
 
 - `solution.ts` - Main solution code
 - `solution.test.ts` - Test cases using Jest
-- `input.txt` - Puzzle input (not committed)
+- `input.txt` - Puzzle input
 - `example.txt` - Example input from problem description
 - `package.json` - NPM configuration
 - `tsconfig.json` - TypeScript configuration
@@ -41,4 +41,17 @@ npm run build
 
 ## Problem
 
-[Advent of Code 2026 - Day 1](https://adventofcode.com/2026/day/1)
+[Advent of Code 2026 - Day 1: Dusty Shed](https://adventofcode.com/2026/day/1)
+
+### Part 1
+
+The input is a list of container ID numbers, one per line, where the same ID shows up many times.
+
+1. Find the three IDs that appear most often.
+2. Multiply those three IDs together (the ID values, not how many times they appear).
+
+For the list in `example.txt`, the three most common IDs are 76, 57 and 43, so the answer is `186276`.
+
+### Part 2
+
+Unlocks after Part 1 is solved.
