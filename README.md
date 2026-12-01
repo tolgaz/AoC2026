@@ -8,7 +8,7 @@
 
 | Day        | Language      | Status |
 | ---------- | ------------- | ------ |
-| [1](day01) | 💙 TypeScript | 🚧     |
+| [1](day01) | 💙 TypeScript | ✅     |
 
 **Legend:** 🚧 In progress • ⭐ Part 1 • ✅ Both parts
 

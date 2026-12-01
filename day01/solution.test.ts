@@ -8,8 +8,8 @@ describe("Day 1", () => {
     expect(result).toBe(186276);
   });
 
-  test.skip("Part 2 - Example", () => {
+  test("Part 2 - Example", () => {
     const result = solvePart2(exampleInput);
-    expect(result).toBe(0); // Update with expected value
+    expect(result).toBe(193050);
   });
 });

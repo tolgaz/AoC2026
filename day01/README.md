@@ -54,4 +54,9 @@ For the list in `example.txt`, the three most common IDs are 76, 57 and 43, so t
 
 ### Part 2
 
-Unlocks after Part 1 is solved.
+The input is the same list as in Part 1.
+
+1. Find the three IDs that appear least often.
+2. Multiply those three IDs together.
+
+For the list in `example.txt`, the three least common IDs are 45, 78 and 55, so the answer is `193050`.
