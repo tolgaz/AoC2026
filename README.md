@@ -9,6 +9,7 @@
 | Day        | Language      | Status |
 | ---------- | ------------- | ------ |
 | [1](day01) | 💙 TypeScript | ✅     |
+| [2](day02) | 🐍 Python     | ✅     |
 
 **Legend:** 🚧 In progress • ⭐ Part 1 • ✅ Both parts
 
