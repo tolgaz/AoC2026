@@ -10,21 +10,22 @@ export function solvePart1(lines: string[]): number {
   let patterns = 0;
   for (let y = 0; y < lines.length - 1; y++) {
     for (let x = 0; x < lines[y].length; x++) {
-      if (lines[y][x] === "#") {
-        for (
-          let calculatedX = x + 1;
-          calculatedX < lines[y].length;
-          calculatedX++
-        ) {
-          if (lines[y][calculatedX] === "#") {
-            const diff = calculatedX - x;
-            const calculatedY = y + diff;
-            if (calculatedY >= lines.length) break;
-            const squareY = lines[calculatedY];
-            if (squareY[x] === "#" && squareY[calculatedX] === "#") {
-              patterns += 1;
-            }
-          }
+      if (lines[y][x] !== "#") continue;
+
+      for (
+        let calculatedX = x + 1;
+        calculatedX < lines[y].length;
+        calculatedX++
+      ) {
+        if (lines[y][calculatedX] !== "#") continue;
+
+        const diff = calculatedX - x;
+        const calculatedY = y + diff;
+        if (calculatedY >= lines.length) break;
+
+        const squareY = lines[calculatedY];
+        if (squareY[x] === "#" && squareY[calculatedX] === "#") {
+          patterns += 1;
         }
       }
     }
@@ -39,9 +40,9 @@ export function solvePart2(lines: string[]): number {
   let weirdPatterns = 0;
   for (let y = 0; y < lines.length - 1; y++) {
     for (let x = 0; x < lines[y].length; x++) {
-      if (lines[y][x] === "#") {
-        weirdPatterns += lookForPattern(lines, y, x);
-      }
+      if (lines[y][x] !== "#") continue;
+
+      weirdPatterns += lookForPattern(lines, y, x);
     }
   }
 
@@ -52,19 +53,17 @@ function lookForPattern(lines: string[], foundY: number, foundX: number) {
   let foundRectangles = 0;
   for (let y = foundY + 1; y < lines.length - 1; y++) {
     for (let x = foundX + 1; x < lines[y].length; x++) {
-      if (lines[y][x] === "#") {
-        try {
-          // Do math, check all corners,
-          const xDiff = x - foundX;
-          const yDiff = y - foundY;
-          const c3 = [xDiff + y, x - yDiff];
-          const c4 = [xDiff + foundY, foundX - yDiff];
+      if (lines[y][x] !== "#") continue;
 
-          if (lines[c3[0]][c3[1]] === "#" && lines[c4[0]][c4[1]] === "#") {
-            foundRectangles += 1;
-          }
-          // Negative indices and so on, idc about them
-        } catch (e) {}
+      // Do math, check all corners,
+      const xDiff = x - foundX;
+      const yDiff = y - foundY;
+      const c3 = [xDiff + y, x - yDiff];
+      const c4 = [xDiff + foundY, foundX - yDiff];
+
+      // Corners outside the map are undefined, so they never match
+      if (lines[c3[0]]?.[c3[1]] === "#" && lines[c4[0]]?.[c4[1]] === "#") {
+        foundRectangles += 1;
       }
     }
   }
