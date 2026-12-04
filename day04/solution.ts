@@ -27,6 +27,7 @@ function loopBarcode(barcode: string[], k: number): number {
 
 export function solvePart1(lines: string[]): number {
   let totalInstructions = 0;
+
   lines.forEach((line) => {
     for (let i = 1; i < line.length; i++) {
       const res = loopBarcode([...line], i);
@@ -40,12 +41,13 @@ export function solvePart1(lines: string[]): number {
       }
     }
   });
+
   return totalInstructions;
 }
 
 export function solvePart2(lines: string[]): number {
-  // TODO: Implement part 2 solution
-  return 0;
+  const mergedLines = lines.join("");
+  return solvePart1([mergedLines]);
 }
 
 function main() {

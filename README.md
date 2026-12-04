@@ -11,7 +11,7 @@
 | [1](day01) | 💙 TypeScript | ✅     |
 | [2](day02) | 🐍 Python     | ✅     |
 | [3](day03) | 💙 TypeScript | ✅     |
-| [4](day04) | 💙 TypeScript | ⭐     |
+| [4](day04) | 💙 TypeScript | ✅     |
 
 **Legend:** 🚧 In progress • ⭐ Part 1 • ✅ Both parts
 
