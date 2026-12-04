@@ -6,9 +6,41 @@ export function readInput(filename: string): string[] {
   return fs.readFileSync(filepath, "utf-8").trim().split(/\r?\n/);
 }
 
+function loopBarcode(barcode: string[], k: number): number {
+  for (let i = 0; i < barcode.length; i++) {
+    const char = barcode[i];
+    const charToCompare = barcode[i + k];
+
+    if (char == null || charToCompare == null) break;
+
+    if (char !== "?" && charToCompare === "?") {
+      barcode[i + k] = char;
+      continue;
+    }
+
+    if (char === "?" || char === charToCompare) continue;
+
+    return 0;
+  }
+  return k;
+}
+
 export function solvePart1(lines: string[]): number {
-  // TODO: Implement part 1 solution
-  return 0;
+  let totalInstructions = 0;
+  lines.forEach((line) => {
+    for (let i = 1; i < line.length; i++) {
+      const res = loopBarcode([...line], i);
+      if (res > 0) {
+        totalInstructions += res;
+        break;
+      }
+      if (i + 1 === line.length) {
+        totalInstructions += line.length;
+        break;
+      }
+    }
+  });
+  return totalInstructions;
 }
 
 export function solvePart2(lines: string[]): number {
