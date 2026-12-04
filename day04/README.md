@@ -65,4 +65,9 @@ The total for `example.txt` is `16`.
 
 ### Part 2
 
-Unlocks after Part 1 is solved.
+The list was never several barcodes: it is one very long barcode with stray newlines in it.
+
+1. Remove all the newlines to get the single barcode.
+2. Find the shortest sequence that, repeated, matches every readable colour in it.
+
+For the Part 2 example document (in `solution.test.ts`) the answer is `16`.

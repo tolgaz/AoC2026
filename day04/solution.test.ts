@@ -22,8 +22,24 @@ describe("Day 4", () => {
     expect(solvePart1([barcode])).toBe(expected);
   });
 
-  test.skip("Part 2 - Example", () => {
-    const result = solvePart2(exampleInput);
-    expect(result).toBe(0); // Update with expected value
+  test("Part 2 - Example", () => {
+    // Part 2 has its own example document
+    const document = [
+      "rro??",
+      "?g",
+      "?g???",
+      "??r?????",
+      "??g?",
+      "??",
+      "yy?v?o",
+      "???v",
+      "b?g??",
+      "?y??v?or",
+      "????r?o",
+      "??",
+      "?????",
+      "?r??v?r",
+    ];
+    expect(solvePart2(document)).toBe(16);
   });
 });
