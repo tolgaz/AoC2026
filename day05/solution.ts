@@ -46,52 +46,23 @@ function backspace(displayNumber: number): number {
   return Number(stringNumber.slice(0, stringNumber.length - 1));
 }
 
-function getStartSymbols(parsed: string[]): (string | number)[] {
-  let legalStartButtons: (number | string)[] = [];
-
-  parsed.forEach((button) => {
-    if (!Number.isNaN(Number(button))) {
-      legalStartButtons = legalStartButtons.concat(Number(button));
-    } else if (button.startsWith("0->")) {
-      legalStartButtons = legalStartButtons.concat(button);
-    }
-  });
-
-  return legalStartButtons;
-}
-
 export function solvePart1(parsed: string[]): number {
-  const legalStartButtons = getStartSymbols(parsed);
-
   const numberMap = new Map();
-  const pairs = [...new BaseN(Array(parsed.length).keys(), 2)];
+  const pairs = [...new BaseN(Array(parsed.length).keys(), 3)];
 
-  legalStartButtons.forEach((startButton) => {
-    let { displayValue, nPresses } = applyButton({
-      displayValue: 0,
-      button: startButton as string,
-      nPresses: 0,
-    });
+  pairs.forEach((iteration: number[]) => {
+    let displayValue = 0;
 
-    const startButtonStartValue = displayValue;
-    const startButtonNPresses = nPresses;
-    pairs.forEach((iteration: number[]) => {
-      displayValue = startButtonStartValue;
-      nPresses = startButtonNPresses;
-
-      iteration.forEach((buttonIndex) => {
-        const ret = applyButton({
-          displayValue,
-          button: parsed[buttonIndex],
-          nPresses,
-        });
-
-        displayValue = ret.displayValue;
-        nPresses = ret.nPresses;
+    iteration.forEach((buttonIndex) => {
+      const ret = applyButton({
+        displayValue,
+        button: parsed[buttonIndex],
       });
 
-      numberMap.set(displayValue, true);
+      displayValue = ret.displayValue;
     });
+
+    numberMap.set(displayValue, true);
   });
 
   return Array.from(numberMap.keys()).reduce((acc, curr) => acc + curr, 0);
@@ -100,14 +71,11 @@ export function solvePart1(parsed: string[]): number {
 function applyButton({
   displayValue,
   button,
-  nPresses = 0,
 }: {
   displayValue: number;
   button: string;
-  nPresses?: number;
 }): {
   displayValue: number;
-  nPresses: number;
 } {
   const numberValue = Number(button);
   let newDisplayValue = 0;
@@ -128,13 +96,12 @@ function applyButton({
   } else if (button === "bksp") {
     newDisplayValue = backspace(displayValue);
   } else {
-    console.log("HOW ARE WE HERE???? ", { displayValue, button, nPresses });
+    console.log("HOW ARE WE HERE???? ", { displayValue, button });
     throw new Error("LOL");
   }
 
   return {
     displayValue: newDisplayValue,
-    nPresses: nPresses + 1,
   };
 }
 
