@@ -1,0 +1,26 @@
+{
+  "name": "day06",
+  "version": "1.0.0",
+  "description": "Advent of Code 2026 - Day 6",
+  "main": "solution.ts",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "start": "ts-node solution.ts",
+    "watch": "nodemon -q --watch solution.ts --watch input.txt --exec \"cls && ts-node solution.ts\"",
+    "watch:example": "nodemon -q --watch solution.ts --watch example.txt --exec \"cls && ts-node solution.ts example.txt\"",
+    "test": "jest",
+    "test:watch": "jest --watchAll"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.0.0",
+    "jest": "^30.2.0",
+    "nodemon": "^3.1.0",
+    "ts-jest": "^29.4.6",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

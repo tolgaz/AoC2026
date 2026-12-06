@@ -13,7 +13,7 @@
     "resolveJsonModule": true,
     "types": ["node", "jest"],
     "paths": {
-      "js-combinatorics": ["./node_modules/js-combinatorics/combinatorics.d.ts"]
+      "js-combinatorics": ["../node_modules/js-combinatorics/combinatorics.d.ts"]
     }
   },
   "include": ["*.ts"],
