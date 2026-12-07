@@ -56,4 +56,9 @@ For the manual in `example.txt` the middle light is `6`.
 
 ### Part 2
 
-Unlocks after Part 1 is solved.
+The lights are now untangled, but the grid's orientation is unknown. It can be flipped and rotated into the right position by pinning three lights to coordinates: light `1` at `47,30`, light `2` at `29,59` and light `3` at `56,35`.
+
+1. Lay the grid out using the wires, then flip and rotate it so lights `1`, `2` and `3` land on those coordinates.
+2. Find the coordinates of the light with ID `2026`.
+
+The example uses smaller coordinates instead: light `1` at `11,20`, light `2` at `10,22` and light `3` at `12,20`. With those, light `7` ends up at `12,22`.
