@@ -71,6 +71,11 @@ function getStep(
   return { N, length };
 }
 
+// I also thought of another way to solve this, reusing the Part 1 loop:
+// generate and store the string until it is big enough (about 29 million
+// letters), then only count the length without storing new letters. When the
+// count reaches the password, read those letters from the stored part. It works
+// because step N copies positions N to 2N-1, which are near the start.
 export function solvePart2(lines: string[]): string {
   const { seed, passwordStart, passwordLength } = extractData(
     lines,
