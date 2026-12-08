@@ -5,6 +5,7 @@ export function readInput(filename: string): string[] {
   const filepath = path.join(__dirname, filename);
   return fs.readFileSync(filepath, "utf-8").trim().split(/\r?\n/);
 }
+
 type Wires = Map<number, Set<number>>;
 
 function parseWires(lines: string[]): Wires {

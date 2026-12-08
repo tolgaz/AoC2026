@@ -15,6 +15,7 @@
 | [5](day05) | 💙 TypeScript | ✅     |
 | [6](day06) | 💙 TypeScript | ⭐     |
 | [7](day07) | 💙 TypeScript | ⭐     |
+| [8](day08) | 💙 TypeScript | ✅     |
 
 **Legend:** 🚧 In progress • ⭐ Part 1 • ✅ Both parts
 
